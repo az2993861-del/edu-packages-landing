@@ -1,0 +1,461 @@
+{
+  "entities": {
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Trusted administrator membership record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII customer/account preference profile stored at /users/{userId}.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "preferredLanguage": { "type": "string", "enum": ["fa", "en"] },
+        "preferredTheme": { "type": "string", "enum": ["light", "dark", "system"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "role", "status", "preferredLanguage", "preferredTheme", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly isolated PII document stored at /users/{userId}/private/{docId}.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "mobile": { "type": "string", "maxLength": 20, "pattern": "^(|09[0-9]{9})$" },
+        "emailVerified": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "emailVerified", "updatedAt"]
+    },
+    "ProductCategory": {
+      "title": "ProductCategory",
+      "description": "Bilingual product category for launch packages and digital offerings.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 120, "pattern": "^[a-z0-9-]+$" },
+        "nameFa": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "descriptionFa": { "type": "string", "maxLength": 1000 },
+        "descriptionEn": { "type": "string", "maxLength": 1000 },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "nameFa", "nameEn", "sortOrder", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Sellable launch package or digital product.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 120, "pattern": "^[a-z0-9-]+$" },
+        "titleFa": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "shortDescFa": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "shortDescEn": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "descriptionFa": { "type": "string", "minLength": 2, "maxLength": 5000 },
+        "descriptionEn": { "type": "string", "minLength": 2, "maxLength": 5000 },
+        "priceToman": { "type": "integer" },
+        "isPublished": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "productType": { "type": "string", "enum": ["package", "digital", "course_bundle"] },
+        "featuresFa": { "type": "array" },
+        "featuresEn": { "type": "array" },
+        "deliverablesFa": { "type": "array" },
+        "deliverablesEn": { "type": "array" },
+        "targetAudienceFa": { "type": "string", "maxLength": 500 },
+        "targetAudienceEn": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "titleFa", "titleEn", "shortDescFa", "shortDescEn", "descriptionFa", "descriptionEn", "isPublished", "isFeatured", "productType", "featuresFa", "featuresEn", "deliverablesFa", "deliverablesEn", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Authenticated customer shopping cart item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quantity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "quantity", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record with immutable pricing and verified-only payment status.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 180 },
+        "customerMobile": { "type": "string", "pattern": "^09[0-9]{9}$", "maxLength": 15 },
+        "billingCompany": { "type": "string", "maxLength": 140 },
+        "billingAddress": { "type": "string", "maxLength": 400 },
+        "orderNotes": { "type": "string", "maxLength": 1000 },
+        "subtotalToman": { "type": "integer" },
+        "discountCode": { "type": "string", "maxLength": 50 },
+        "discountAmountToman": { "type": "integer" },
+        "totalToman": { "type": "integer" },
+        "paymentStatus": { "type": "string", "enum": ["pending", "processing", "paid", "failed", "cancelled", "refunded"] },
+        "fulfillmentStatus": { "type": "string", "enum": ["pending", "in_progress", "delivered", "cancelled"] },
+        "adminInternalNotes": { "type": "string", "maxLength": 2000 },
+        "idempotencyKey": { "type": "string", "minLength": 12, "maxLength": 100 },
+        "termsAcceptedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "userId", "customerName", "customerEmail", "customerMobile", "subtotalToman", "discountAmountToman", "totalToman", "paymentStatus", "fulfillmentStatus", "idempotencyKey", "termsAcceptedAt", "createdAt", "updatedAt"]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Line item linked to an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "titleSnapshotFa": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "titleSnapshotEn": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "unitPriceToman": { "type": "integer" },
+        "quantity": { "type": "integer" },
+        "lineTotalToman": { "type": "integer" }
+      },
+      "required": ["orderId", "userId", "titleSnapshotFa", "titleSnapshotEn", "unitPriceToman", "quantity", "lineTotalToman"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Gateway payment attempt and verification record.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "provider": { "type": "string", "maxLength": 40 },
+        "mode": { "type": "string", "enum": ["production", "sandbox", "unconfigured"] },
+        "authority": { "type": "string", "maxLength": 128 },
+        "refId": { "type": "string", "maxLength": 128 },
+        "cardPan": { "type": "string", "maxLength": 32 },
+        "amountToman": { "type": "integer" },
+        "status": { "type": "string", "enum": ["pending", "processing", "paid", "failed", "cancelled", "refunded"] },
+        "gatewayCode": { "type": "integer" },
+        "gatewayMessage": { "type": "string", "maxLength": 400 },
+        "verifiedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "userId", "provider", "mode", "amountToman", "status", "createdAt", "updatedAt"]
+    },
+    "PaymentEvent": {
+      "title": "PaymentEvent",
+      "description": "Immutable payment audit log event.",
+      "type": "object",
+      "properties": {
+        "paymentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventType": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "payload": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["paymentId", "orderId", "userId", "eventType", "payload", "createdAt"]
+    },
+    "DiscountCode": {
+      "title": "DiscountCode",
+      "description": "Promotional discount rule managed strictly by administrators.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[A-Z0-9_-]+$" },
+        "type": { "type": "string", "enum": ["percent", "fixed"] },
+        "value": { "type": "integer" },
+        "minPurchaseToman": { "type": "integer" },
+        "usageLimit": { "type": "integer" },
+        "usedCount": { "type": "integer" },
+        "startsAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "type", "value", "minPurchaseToman", "usedCount", "isActive", "createdAt", "updatedAt"]
+    },
+    "DiscountRedemption": {
+      "title": "DiscountRedemption",
+      "description": "Single-order redemption record preventing duplicate coupon abuse.",
+      "type": "object",
+      "properties": {
+        "discountId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "discountAmountToman": { "type": "integer" },
+        "redeemedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["discountId", "orderId", "userId", "discountAmountToman", "redeemedAt"]
+    },
+    "CourseCategory": {
+      "title": "CourseCategory",
+      "description": "Educational course category.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 120, "pattern": "^[a-z0-9-]+$" },
+        "nameFa": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "nameFa", "nameEn", "sortOrder", "createdAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Future/published online educational course.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 120, "pattern": "^[a-z0-9-]+$" },
+        "titleFa": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "shortDescFa": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "shortDescEn": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "descriptionFa": { "type": "string", "minLength": 2, "maxLength": 6000 },
+        "descriptionEn": { "type": "string", "minLength": 2, "maxLength": 6000 },
+        "priceToman": { "type": "integer" },
+        "isPublished": { "type": "boolean" },
+        "comingSoon": { "type": "boolean" },
+        "coverImageUrl": { "type": "string", "maxLength": 500 },
+        "level": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "titleFa", "titleEn", "shortDescFa", "shortDescEn", "descriptionFa", "descriptionEn", "isPublished", "comingSoon", "level", "createdAt", "updatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Individual lesson belonging to a course.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleFa": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "descriptionFa": { "type": "string", "maxLength": 2000 },
+        "descriptionEn": { "type": "string", "maxLength": 2000 },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "attachmentUrl": { "type": "string", "maxLength": 500 },
+        "attachmentLabel": { "type": "string", "maxLength": 120 },
+        "durationMinutes": { "type": "integer" },
+        "sortOrder": { "type": "integer" },
+        "isFreePreview": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "titleFa", "titleEn", "durationMinutes", "sortOrder", "isFreePreview", "createdAt", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Course access entitlement linked to a user and optional order.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "enrolledAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseId", "status", "enrolledAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Customer lesson completion record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "completed": { "type": "boolean" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseId", "lessonId", "completed", "completedAt"]
+    },
+    "SupportRequest": {
+      "title": "SupportRequest",
+      "description": "Customer support ticket and administrator response.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["open", "in_review", "answered", "closed"] },
+        "adminReply": { "type": "string", "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public storefront and CMS settings document.",
+      "type": "object",
+      "properties": {
+        "brandNameFa": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "brandNameEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "defaultLanguage": { "type": "string", "enum": ["fa", "en"] },
+        "showCoursesSection": { "type": "boolean" },
+        "showFaqSection": { "type": "boolean" },
+        "heroHeadlineFa": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "heroHeadlineEn": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "heroSubtitleFa": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "heroSubtitleEn": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "heroPrimaryCtaFa": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "heroPrimaryCtaEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "heroSecondaryCtaFa": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "heroSecondaryCtaEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "contactEmail": { "type": "string", "maxLength": 180 },
+        "contactPhonePlaceholder": { "type": "string", "maxLength": 160 },
+        "contactAddressPlaceholderFa": { "type": "string", "maxLength": 300 },
+        "contactAddressPlaceholderEn": { "type": "string", "maxLength": 300 },
+        "socialTelegram": { "type": "string", "maxLength": 250 },
+        "socialInstagram": { "type": "string", "maxLength": 250 },
+        "socialLinkedin": { "type": "string", "maxLength": 250 },
+        "footerNoteFa": { "type": "string", "maxLength": 600 },
+        "footerNoteEn": { "type": "string", "maxLength": 600 },
+        "workflowSteps": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandNameFa", "brandNameEn", "defaultLanguage", "showCoursesSection", "showFaqSection", "heroHeadlineFa", "heroHeadlineEn", "updatedAt"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Bilingual FAQ entry for storefront display.",
+      "type": "object",
+      "properties": {
+        "questionFa": { "type": "string", "minLength": 3, "maxLength": 400 },
+        "questionEn": { "type": "string", "minLength": 3, "maxLength": 400 },
+        "answerFa": { "type": "string", "minLength": 3, "maxLength": 2000 },
+        "answerEn": { "type": "string", "minLength": 3, "maxLength": 2000 },
+        "sortOrder": { "type": "integer" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["questionFa", "questionEn", "answerFa", "answerEn", "sortOrder", "isPublished", "createdAt", "updatedAt"]
+    },
+    "AdminActivityLog": {
+      "title": "AdminActivityLog",
+      "description": "Append-only audit trail for administrative mutations.",
+      "type": "object",
+      "properties": {
+        "adminUserId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "targetType": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "details": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminUserId", "action", "targetType", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Trusted administrator membership list used by Firestore rules."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Non-PII account preferences keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Strictly isolated customer PII (email, mobile)."
+    },
+    "/product_categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ProductCategory" },
+      "description": "Public product categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Flagship business launch package and digital product catalog."
+    },
+    "/cart_items/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Per-user shopping cart items."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders owned by userId."
+    },
+    "/order_items/{orderItemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Line items tied to parent orderId."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment records tied to orderId and userId."
+    },
+    "/payment_events/{eventId}": {
+      "schema": { "$ref": "#/entities/PaymentEvent" },
+      "description": "Immutable payment verification event logs."
+    },
+    "/discount_codes/{discountId}": {
+      "schema": { "$ref": "#/entities/DiscountCode" },
+      "description": "Admin-managed promotional discount codes."
+    },
+    "/discount_redemptions/{redemptionId}": {
+      "schema": { "$ref": "#/entities/DiscountRedemption" },
+      "description": "Unique coupon redemptions per order."
+    },
+    "/course_categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/CourseCategory" },
+      "description": "Course categories."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Online courses catalog."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Course lessons linked to courseId."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Verified course enrollments."
+    },
+    "/lesson_progress/{progressId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "User lesson completion tracking."
+    },
+    "/support_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/SupportRequest" },
+      "description": "Customer support tickets."
+    },
+    "/site_settings/{settingKey}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global storefront CMS configuration."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Published and draft FAQs."
+    },
+    "/admin_activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminActivityLog" },
+      "description": "Immutable administrator audit log entries."
+    }
+  }
+}
