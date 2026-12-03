@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eff6ff;
+  --bg-muted: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-hairline: #e2e8f0;
+  --accent-primary: #4f46e5;
+  --accent-primary-hover: #4338ca;
+  --accent-gold: #b45309;
+  --accent-gold-soft: #fef3c7;
+  --ring-focus: #6366f1;
+}
+
+.dark {
+  --bg-canvas: #070b19;
+  --bg-surface: #0e1428;
+  --bg-subtle: #131b35;
+  --bg-muted: #192242;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-hairline: #1e2949;
+  --accent-primary: #7c3aed;
+  --accent-primary-hover: #6d28d9;
+  --accent-gold: #d4af37;
+  --accent-gold-soft: rgba(212, 175, 55, 0.14);
+  --ring-focus: #a78bfa;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: clip;
+}
+
+html[lang="fa"] body {
+  font-family: var(--font-vazirmatn), system-ui, -apple-system, sans-serif;
+}
+
+html[lang="en"] body {
+  font-family: var(--font-dm-sans), var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] h4 {
+  font-family: var(--font-plus-jakarta), var(--font-dm-sans), system-ui, sans-serif;
+}
+
+.font-mono-num {
+  font-family: var(--font-jetbrains-mono), var(--font-vazirmatn), monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid var(--ring-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

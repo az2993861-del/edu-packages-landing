@@ -1,0 +1,6 @@
+{
+  "name": "طلایابان | Talayaban",
+  "description": "پلتفرم جامع راه‌اندازی سریع کسب‌وکار اینترنتی، فروش پکیج‌های دیجیتال و آموزش آنلاین | Talayaban Online Business Launch & E-Commerce Platform",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
